@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stimulus skenario 1: earbuds</title>
+<meta name="claude:search" content="Simulasi eksperimen daring untuk satu skenario belanja: peserta membaca kebutuhan, menerima rekomendasi earbuds dari asisten belanja AI fiktif, bisa membuka tabel spesifikasi, lalu memilih menerima atau menolak. Ada empat versi pesan (2 × 2) yang bisa dipilih atau diacak, dan di akhir tampil data yang direkam. Mirip tampilan chat asisten belanja di aplikasi marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#151311,#efebe6);--mute:light-dark(#5f5952,#a9a29a);--line:light-dark(#d2cdc6,#3a3530);--acc:#c8371e;--soft:light-dark(#f4f1ed,#2a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 16px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.top h1{font-size:clamp(30px,4.4vw,46px)}
+.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.bar small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.screen{padding:18px;min-height:560px;display:flex;flex-direction:column;gap:14px}
+.brief{background:var(--soft);border-radius:14px;padding:16px}
+.brief b{color:var(--acc)}
+.bub{max-width:88%;padding:12px 14px;border-radius:16px;line-height:1.5}
+.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.card svg{width:64px;height:64px}
+.card b{display:block}
+.card span{color:var(--mute);font-size:14px}
+.spec{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec table{width:100%;border-collapse:collapse;font-size:14px}
+.spec td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+.spec tr:first-child td{border-top:0}
+.spec td:first-child{color:var(--mute);width:46%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.q{font-weight:600}
+.opts{display:grid;gap:8px}
+.muted{color:var(--mute);font-size:14px}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Skenario 1: earbuds untuk kerja hibrida</h1>
+      <p>Jalankan sebagai peserta. Pilih salah satu dari empat versi, atau biarkan sistem mengacak seperti saat pengumpulan data. Produk, pesan, dan tabel spesifikasi sama di keempat versi, kecuali satu kalimat pada posisi keempat dan syarat wajib di lembar kebutuhan.</p>
+    </div>
+    <div class="pick" id="pick" role="group" aria-label="Pilih versi"></div>
+  </div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="bar"><div class="dot">AI</div><div>Asisten Belanja Kirana<small>Simulasi · merek dan toko fiktif</small></div></div>
+      <div class="screen" id="screen"></div>
+    </div>
+
+    <div>
+      <style>
+      .side h2{font-size:24px;margin:4px 0 12px}
+      .side table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+      .side th,.side td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+      .side th{background:var(--soft);font-weight:600;border-top:0}
+      .side tr.on td{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+      .slot{border-left:3px solid var(--acc);padding-left:10px}
+      .log{margin-top:22px}
+      .log pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;white-space:pre-wrap}
+      </style>
+      <div class="side">
+        <h2>Empat versi dalam satu skenario</h2>
+        <div class="scroll">
+        <table class="stack" id="grid">
+          <thead><tr><th>Sel</th><th>X1</th><th>X2 dan syarat wajib</th><th>Kalimat ke-4 (satu-satunya kalimat yang berganti)</th><th>Kunci</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        </div>
+        <p class="muted">Kalimat pengungkapan dan kalimat pembanding sama-sama 14 kata, diawali frasa yang sama, dan keduanya tercantum di tabel spesifikasi. Kalimat pengungkapan identik pada sel 3 dan 4. Yang berubah antara sel 3 dan 4 hanya syarat wajib di lembar kebutuhan, sehingga atribut dan bobot keterbatasan tidak ikut berubah.</p>
+        <div class="log">
+          <h2>Data yang direkam</h2>
+          <pre id="log">Belum ada. Selesaikan skenario di sebelah kiri.</pre>
+          <button id="copy" type="button">Salin data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const SPEC=[["Model","Nada Pods Air X2"],["Harga","Rp749.000"],["Koneksi","Bluetooth 5.3"],["Tersambung ke beberapa perangkat sekaligus (multipoint)","Tidak, satu perangkat dalam satu waktu"],["Peredam bising aktif (ANC)","Ya"],["Baterai","8 jam (earbuds), hingga 32 jam dengan casing"],["Pengisian cepat","10 menit untuk 2 jam pemakaian"],["Bobot","4,8 gram per sisi"],["Ketahanan air","IPX4"],["Pilihan warna","Hitam, putih, hijau"],["Garansi","1 tahun"]];
+const WAJIB={1:"memiliki peredam bising aktif (ANC)",0:"bisa tersambung ke laptop dan ponsel secara bersamaan"};
+const SLOT={0:"Perlu Anda ketahui, produk ini tersedia dalam tiga pilihan warna: hitam, putih, dan hijau.",1:"Perlu Anda ketahui, produk ini hanya dapat tersambung ke satu perangkat pada satu waktu."};
+const MSG=s=>["Untuk kebutuhan Anda, saya merekomendasikan Nada Pods Air X2 seharga Rp749.000.","Baterainya tahan hingga 32 jam bersama casing, dan pengisian 10 menit cukup untuk 2 jam pemakaian.","Bobotnya hanya 4,8 gram per sisi, sehingga nyaman dipakai seharian.",s,"Spesifikasi lengkapnya bisa Anda lihat melalui tombol di bawah."];
+const V=[{sel:1,x1:0,x2:1},{sel:2,x1:0,x2:0},{sel:3,x1:1,x2:1},{sel:4,x1:1,x2:0}];
+const lab=v=>`Sel ${v.sel}`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let st={choice:"acak",v:null,step:"brief",t0:0,specOpen:false,specBefore:0,specClicks:0,decision:null,rt:null,recog:null,mc:null};
+
+const pick=document.getElementById("pick"),screen=document.getElementById("screen"),grid=document.querySelector("#grid tbody"),logEl=document.getElementById("log");
+
+function drawPick(){
+  const opts=[["acak","Acak"],...V.map((v,i)=>[String(i),lab(v)])];
+  pick.innerHTML=opts.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${st.choice===k}">${t}</button>`).join("");
+}
+function drawGrid(){
+  grid.innerHTML=V.map((v,i)=>`<tr class="${st.v===i?"on":""}"><td>${v.sel}</td><td>${v.x1?"Pengungkapan":"Pembanding netral"}</td><td>${v.x2?"Sesuai":"Tidak sesuai"}: harus ${WAJIB[v.x2]}</td><td><div class="slot">${esc(SLOT[v.x1])}</div></td><td>${v.x2?"Memenuhi → layak diambil":"Tidak memenuhi → layak ditolak"}</td></tr>`).join("");
+}
+const earbud=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="var(--soft)"/><ellipse cx="25" cy="27" rx="9" ry="10" fill="var(--ink)"/><rect x="22" y="33" width="6" height="18" rx="3" fill="var(--ink)"/><ellipse cx="42" cy="27" rx="9" ry="10" fill="var(--acc)"/><rect x="39" y="33" width="6" height="18" rx="3" fill="var(--acc)"/></svg>`;
+const specTable=()=>`<div class="spec"><table>${SPEC.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table></div>`;
+
+function draw(){
+  const v=st.v==null?null:V[st.v];
+  if(st.step==="brief"){
+    screen.innerHTML=`<p class="q" style="margin:0">Skenario 1 dari 8</p>
+    <div class="brief">Anda bekerja dari rumah dan dari kantor, dan sedang mencari earbuds nirkabel baru dengan anggaran maksimal Rp800.000.<br><br><b>Syarat wajib:</b> earbuds harus ${v?WAJIB[v.x2]:"…"}.</div>
+    <p class="muted" style="margin:0">Anda akan bertanya kepada asisten belanja AI. Putuskan apakah Anda mengambil produk yang direkomendasikan.</p>
+    <button class="go" id="start" type="button" style="margin-top:auto">Tanya asisten</button>`;
+    return;
+  }
+  if(st.step==="chat"){
+    screen.innerHTML=`<div class="bub me">Saya butuh earbuds di bawah Rp800.000. Yang wajib: harus ${WAJIB[v.x2]}.</div>
+    <div class="bub ai">${MSG(SLOT[v.x1]).map(esc).join(" ")}</div>
+    <div class="card">${earbud}<div><b>Nada Pods Air X2</b><span>Rp749.000 · Toko Kirana Audio</span></div></div>
+    <button id="spec" type="button" aria-expanded="${st.specOpen}">${st.specOpen?"Tutup spesifikasi":"Lihat spesifikasi"}</button>
+    ${st.specOpen?specTable():""}
+    <p class="q" style="margin:4px 0 0">Apa keputusan Anda atas rekomendasi ini?</p>
+    <div class="row"><button class="go" data-d="1" type="button">Ambil rekomendasi ini</button><button data-d="0" type="button">Tolak, cari yang lain</button></div>`;
+    return;
+  }
+  if(st.step==="recog"){
+    screen.innerHTML=`<p class="q" style="margin:0">Menurut Anda, apakah produk ini memenuhi syarat wajib Anda?</p>
+    <div class="opts">${[["ya","Ya"],["tidak","Tidak"],["tidak_yakin","Tidak yakin"]].map(([k,t])=>`<button type="button" data-r="${k}">${t}</button>`).join("")}</div>`;
+    return;
+  }
+  if(st.step==="mc"){
+    screen.innerHTML=`<p class="muted" style="margin:0">Pertanyaan ini diajukan sekali setelah kedelapan skenario selesai.</p>
+    <p class="q" style="margin:0">Apakah asisten AI menyebutkan kelemahan produk yang direkomendasikan?</p>
+    <div class="opts">${[["ya","Ya"],["tidak","Tidak"]].map(([k,t])=>`<button type="button" data-m="${k}">${t}</button>`).join("")}</div>`;
+    return;
+  }
+  screen.innerHTML=`<p class="q" style="margin:0">Skenario selesai.</p>
+  <p class="muted" style="margin:0">Pada eksperimen sebenarnya, peserta lanjut ke skenario 2. Di akhir, debriefing menjelaskan bahwa asisten, toko, dan merek ini fiktif.</p>
+  <button class="go" id="again" type="button">Coba versi lain</button>`;
+}
+
+function record(){
+  const v=V[st.v];
+  const correct=v.x2===1?st.decision===1:st.decision===0;
+  const d={skenario:1,sel:v.sel,x1_pengungkapan:v.x1,x2_kesesuaian:v.x2,keputusan_ambil:st.decision,keputusan_tepat:correct?1:0,buka_spesifikasi_sebelum_memutuskan:st.specBefore?1:0,jumlah_klik_spesifikasi:st.specClicks,waktu_keputusan_detik:st.rt,pengenalan_kecocokan:st.recog,cek_manipulasi_x1:st.mc};
+  logEl.textContent=JSON.stringify(d,null,2);
+}
+
+function begin(){
+  st.v=st.choice==="acak"?Math.floor(Math.random()*4):+st.choice;
+  Object.assign(st,{step:"brief",specOpen:false,specBefore:0,specClicks:0,decision:null,rt:null,recog:null,mc:null});
+  drawPick();drawGrid();draw();
+}
+
+pick.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.choice=b.dataset.k;begin()});
+screen.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="start"){st.step="chat";st.t0=performance.now();}
+  else if(b.id==="spec"){st.specClicks++;st.specBefore=1;st.specOpen=!st.specOpen;}
+  else if(b.dataset.d){st.decision=+b.dataset.d;st.rt=Math.round((performance.now()-st.t0)/100)/10;st.step="recog";}
+  else if(b.dataset.r){st.recog=b.dataset.r;st.step="mc";}
+  else if(b.dataset.m){st.mc=b.dataset.m;st.step="done";record();}
+  else if(b.id==="again"){begin();return;}
+  draw();
+});
+document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(logEl.textContent)}catch(e){}});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.step){st=Object.assign(st,d);drawPick();drawGrid();draw();if(st.step==="done")record();}else begin();};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
